@@ -67,6 +67,7 @@ const CustomerForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('Record saved successfully! Redirecting...');
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -221,6 +222,14 @@ const CustomerForm = () => {
         throw new Error(result.error || 'Failed to submit form');
       }
 
+      if (result.whatsapp?.sent) {
+        setSuccessMessage('Record saved & welcome WhatsApp message sent! Redirecting...');
+      } else if (result.whatsapp?.error) {
+        setSuccessMessage(`Record saved! (WhatsApp not sent: ${result.whatsapp.error}) Redirecting...`);
+      } else {
+        setSuccessMessage('Record saved successfully! Redirecting...');
+      }
+
       setSuccess(true);
       resetForm();
 
@@ -251,7 +260,7 @@ const CustomerForm = () => {
 
       {success && <div className="mb-8 bg-[#D15616]/5 text-[#D15616] px-6 py-4 rounded-lg text-sm font-bold border border-[#D15616]/10 flex items-center gap-3">
         <span className="h-2 w-2 bg-[#D15616] rounded-full animate-ping"></span>
-        Record saved successfully! Redirecting...
+        {successMessage}
       </div>}
 
       <form onSubmit={handleSubmit} className="space-y-10">

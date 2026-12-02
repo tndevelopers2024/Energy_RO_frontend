@@ -6,6 +6,7 @@ import CustomerDetailsModal from './CustomerDetailsModal';
 import EditCustomerModal from './EditCustomerModal';
 import DateRangePicker from './DateRangePicker';
 import DeleteConfirmModal from './DeleteConfirmModal';
+import WhatsAppModal from './WhatsAppModal';
 import Pagination from './Pagination';
 import API_BASE_URL from '../apiConfig';
 
@@ -64,6 +65,10 @@ const CustomerTable = () => {
     isOpen: false,
     customerId: null,
     customerName: ''
+  });
+  const [whatsAppModal, setWhatsAppModal] = useState({
+    isOpen: false,
+    customer: null
   });
 
   const calculateServiceDates = (installationDate) => {
@@ -729,6 +734,7 @@ const CustomerTable = () => {
                   setDetailsModal={setDetailsModal}
                   setEditModal={setEditModal}
                   handleDeleteClick={handleDeleteClick}
+                  setWhatsAppModal={setWhatsAppModal}
                 />
               ))
             )}
@@ -776,12 +782,18 @@ const CustomerTable = () => {
         onConfirm={handleConfirmDelete}
       />
 
+      <WhatsAppModal
+        isOpen={whatsAppModal.isOpen}
+        customer={whatsAppModal.customer}
+        onClose={() => setWhatsAppModal({ isOpen: false, customer: null })}
+      />
+
     </div>
   );
 };
 
 // --- Sub-component to handle grouped row logic ---
-const CustomerRow = ({ group, openServiceModal, setDetailsModal, setEditModal, handleDeleteClick }) => {
+const CustomerRow = ({ group, openServiceModal, setDetailsModal, setEditModal, handleDeleteClick, setWhatsAppModal }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const cust = group.records[selectedIndex];
   
@@ -994,9 +1006,9 @@ const CustomerRow = ({ group, openServiceModal, setDetailsModal, setEditModal, h
           </button>
           |
           <button
-            onClick={() => window.open(`https://wa.me/${cust.mobileNumber?.replace(/\s/g, '')}`, '_blank')}
+            onClick={() => setWhatsAppModal({ isOpen: true, customer: cust })}
             className="cursor-pointer h-8 w-8 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-all duration-300 shadow-sm"
-            title="Message on WhatsApp"
+            title="Send WhatsApp Message"
           >
             <FaWhatsapp size={16} />
           </button>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const Sidebar = () => {
   const navigate = useNavigate();
@@ -39,6 +40,9 @@ const Sidebar = () => {
         <line x1="16" y1="17" x2="8" y2="17"></line>
         <polyline points="10 9 9 9 8 9"></polyline>
       </svg>
+    )},
+    { id: 'whatsapp', label: 'WhatsApp Messaging', path: '/whatsapp', icon: (
+      <FaWhatsapp size={20} />
     )},
 
   ];
