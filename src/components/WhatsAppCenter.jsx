@@ -471,36 +471,14 @@ const WhatsAppCenter = () => {
 
       {/* Subtab 0: Customer Replies Inbox */}
       {activeSubTab === 'inbox' && (
-        <div className="space-y-4">
-          {/* Webhook Setup Guide */}
-          <div className="bg-indigo-50/70 border border-indigo-100 rounded-md p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <p className="text-[10px] font-black text-indigo-700 uppercase tracking-widest">
-                How Customer Replies Appear Here (Meta Webhook Setup)
-              </p>
-              <p className="text-xs text-gray-700">
-                In Meta Developer Console → <strong>WhatsApp → Configuration → Webhook</strong>, set Callback URL to{' '}
-                <code className="px-1.5 py-0.5 bg-white rounded border border-indigo-200 font-bold text-indigo-700">
-                  {API_BASE_URL}/whatsapp/webhook
-                </code>{' '}
-                and subscribe to the <strong>messages</strong> webhook field.
-              </p>
-            </div>
-            <button
-              onClick={loadAll}
-              className="cursor-pointer shrink-0 px-3.5 py-2 bg-white hover:bg-indigo-100 border border-indigo-200 rounded-md text-[10px] font-black uppercase tracking-widest text-indigo-700"
-            >
-              Refresh Inbox
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 bg-white rounded-md border border-gray-100 shadow-sm overflow-hidden min-h-[480px]">
-            {/* Left: Conversation List */}
-            <div className="border-b lg:border-b-0 lg:border-r border-gray-100 flex flex-col">
-              <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2 bg-gray-50/60">
-                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">
-                  Conversations ({conversations.length})
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 bg-white rounded-md border border-gray-100 shadow-sm overflow-hidden min-h-[480px]">
+          {/* Left: Conversation List */}
+          <div className="border-b lg:border-b-0 lg:border-r border-gray-100 flex flex-col">
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2 bg-gray-50/60">
+              <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+                Conversations ({conversations.length})
+              </span>
+              <div className="flex items-center gap-2">
                 <div className="flex gap-1 bg-gray-100 p-0.5 rounded-md">
                   <button
                     type="button"
@@ -525,16 +503,25 @@ const WhatsAppCenter = () => {
                     All
                   </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={loadAll}
+                  className="cursor-pointer px-2.5 py-1 bg-white hover:bg-gray-100 border border-gray-200 rounded text-[9px] font-black uppercase tracking-wider text-gray-600"
+                  title="Refresh Inbox"
+                >
+                  Refresh
+                </button>
               </div>
+            </div>
 
-              <div className="divide-y divide-gray-100 max-h-[460px] overflow-y-auto">
-                {conversations.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-gray-400 font-semibold">
-                    {inboxFilter === 'replies'
-                      ? 'No customer replies received yet. Once your Meta webhook is subscribed to "messages", replies appear here.'
-                      : 'No conversations yet.'}
-                  </div>
-                ) : (
+            <div className="divide-y divide-gray-100 max-h-[460px] overflow-y-auto">
+              {conversations.length === 0 ? (
+                <div className="p-8 text-center text-xs text-gray-400 font-semibold">
+                  {inboxFilter === 'replies'
+                    ? 'No customer replies received yet.'
+                    : 'No conversations yet.'}
+                </div>
+              ) : (
                   conversations.map((conv) => {
                     const isSelected = conv.phoneNumber === selectedChatPhone;
                     return (
@@ -670,7 +657,6 @@ const WhatsAppCenter = () => {
                 </>
               )}
             </div>
-          </div>
         </div>
       )}
 

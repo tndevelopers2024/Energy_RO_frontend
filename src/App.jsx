@@ -7,6 +7,7 @@ import Sidebar from './components/Sidebar';
 import Login from './components/Login';
 import DailyServiceForm from './components/DailyServiceForm';
 import WhatsAppCenter from './components/WhatsAppCenter';
+import WhatsAppCustomerPage from './components/WhatsAppCustomerPage';
 
 
 // Protected Route Component
@@ -23,7 +24,7 @@ function App() {
   const isDatabase = location.pathname === '/database';
   const isDashboard = location.pathname === '/dashboard';
   const isDailyService = location.pathname === '/daily-service';
-  const isWhatsApp = location.pathname === '/whatsapp';
+  const isWhatsApp = location.pathname.startsWith('/whatsapp');
 
   const isLogin = location.pathname === '/login';
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')));
@@ -117,6 +118,16 @@ function App() {
                 <ProtectedRoute>
                   <div className="transition-all duration-500 transform opacity-100 translate-y-0">
                     <WhatsAppCenter />
+                  </div>
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/whatsapp/send/:customerId" 
+              element={
+                <ProtectedRoute>
+                  <div className="transition-all duration-500 transform opacity-100 translate-y-0">
+                    <WhatsAppCustomerPage />
                   </div>
                 </ProtectedRoute>
               } 
